@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Special Card ❤️</title>
+
+<style>
+body{
+margin:0;
+font-family:Segoe UI;
+background:linear-gradient(135deg,#ffd1dc,#ffb6c1);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+overflow:hidden;
+text-align:center;
+color:#ff004c;
+}
+
+/* falling emojis */
+.heart{
+position:fixed;
+top:-40px;
+font-size:42px;
+animation:fall linear infinite;
+}
+@keyframes fall{
+0%{transform:translateY(-50px);}
+100%{transform:translateY(110vh);}
+}
+
+/* Netflix glow */
+.netflix{
+font-size:120px;
+color:#ff004c;
+animation:glow 2s infinite alternate;
+}
+@keyframes glow{
+from{text-shadow:0 0 10px #fff;}
+to{text-shadow:0 0 40px #ff004c,0 0 70px #ff99cc;}
+}
+
+button{
+padding:14px 30px;
+font-size:20px;
+border:none;
+border-radius:25px;
+margin:10px;
+cursor:pointer;
+background:#ff004c;
+color:white;
+position:relative;
+}
+</style>
+</head>
+
+<body>
+
+<div id="intro">
+<h1 class="netflix">JIYA</h1>
+</div>
+
+<div id="main" style="display:none">
+<h2>JIYA ❤️</h2>
+<p>Meri Jaan 💗</p>
+<p>Will you agree to daddy ?🫴🏻</p>
+
+<button onclick="explode()">YES ❤️</button>
+<button id="noBtn" onclick="moveNo()">NO</button>
+</div>
+
+<script>
+
+/* falling emojis */
+setInterval(()=>{
+let h=document.createElement("div");
+h.className="heart";
+let icons=["🫣","❤️","💗"];
+h.innerHTML=icons[Math.floor(Math.random()*icons.length)];
+h.style.left=Math.random()*100+"vw";
+h.style.animationDuration=(4+Math.random()*3)+"s";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),7000);
+},300);
+
+/* intro delay */
+setTimeout(()=>{
+document.getElementById("intro").style.display="none";
+document.getElementById("main").style.display="block";
+},2500);
+
+/* NO moving logic */
+let noCount=0;
+function moveNo(){
+noCount++;
+let btn=document.getElementById("noBtn");
+btn.style.left=(Math.random()*200-100)+"px";
+
+if(noCount>=4){
+alert("Maar na khaalena n no is illegal here babe💋");
+}
+}
+
+/* YES explosion */
+function explode(){
+document.body.innerHTML="";
+
+/* heart shape */
+for(let i=0;i<500;i++){
+let angle=i*(Math.PI*2/500);
+let x=180*Math.pow(Math.sin(angle),3);
+let y=-(150*Math.cos(angle)-60*Math.cos(2*angle)-30*Math.cos(3*angle)-15*Math.cos(4*angle));
+let h=document.createElement("div");
+h.innerHTML="❤️";
+h.style.position="absolute";
+h.style.left="50%";
+h.style.top="50%";
+h.style.fontSize="22px";
+h.style.transform=`translate(${x}px,${y}px)`;
+document.body.appendChild(h);
+}
+
+setTimeout(()=>{
+document.body.innerHTML=
+"<div style='font-size:28px;color:white;'>\
+<img src='https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif' width='220'><br><br>\
+Red nightyy mei babal lagrhii thi🔥<br>\
+Ramzan aajayega busy hojayengi toh pyaar bhi karne ka time nhi milega🥺<br><br>\
+Black nightyyy mei aajao na jaan💗💋<br>\
+Badle mei daddy aapki ek baat manega meri honyy walo baccho ki maa 🫂\
+</div>";
+document.body.style.background="#ff1a66";
+},3000);
+}
+
+</script>
+</body>
+</html>
